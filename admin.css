@@ -1,0 +1,164 @@
+/* === ESTILO GENERAL DEL PANEL ADMINISTRATIVO === */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f3f5fb;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+h1 {
+  text-align: center;
+  color: #1b3d87;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #233b91;
+  margin-top: 40px;
+  text-align: center;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 5px;
+}
+
+a {
+  color: #1b3d87;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- Botón Cerrar Sesión --- */
+a[href*="logout"] {
+  display: inline-block;
+  background: #d63636;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+a[href*="logout"]:hover {
+  background: #b02020;
+}
+
+/* === FORMULARIO DE PUBLICACIÓN === */
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+form input[type="text"],
+form textarea {
+  width: 90%;
+  max-width: 700px;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #1b3d87;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(27,61,135,0.2);
+  outline: none;
+}
+
+button {
+  background-color: #1b3d87;
+  color: white;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+button:hover {
+  background-color: #2a55b0;
+}
+
+/* === LISTA DE AVISOS === */
+
+.aviso {
+  border: 1px solid #e0e0e0;
+  background: #f9f9ff;
+  padding: 15px 20px;
+  margin: 15px auto;
+  border-radius: 10px;
+  max-width: 750px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aviso:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.aviso h3 {
+  color: #1b3d87;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.aviso p {
+  margin-top: 5px;
+  color: #333;
+  line-height: 1.4;
+}
+
+.aviso small {
+  color: #666;
+  font-size: 12px;
+}
+
+.aviso a {
+  color: #d63636;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.aviso a:hover {
+  text-decoration: underline;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .admin-container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  form input[type="text"],
+  form textarea {
+    width: 100%;
+  }
+}

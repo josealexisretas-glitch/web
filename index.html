@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBI‑PAG</title>
+  <section id="avisos" class="avisos-section">
+  <h2>Avisos Importantes</h2>
+  <div id="lista-avisos"></div>
+</section>
+
+<script>
+fetch("obtener_avisos.php")
+  .then(res => res.json())
+  .then(data => {
+    const contenedor = document.getElementById("lista-avisos");
+    if (data.length === 0) {
+      contenedor.innerHTML = "<p>No hay avisos publicados.</p>";
+    } else {
+      data.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "aviso";
+        div.innerHTML = `<h3>${a.titulo}</h3><p>${a.contenido}</p><small>${a.fecha}</small>`;
+        contenedor.appendChild(div);
+      });
+    }
+  });
+</script>
+
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <!-- Modernized header with better styling and animations -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-container">
+        <h1 class="site-logo">CBI‑PAG</h1>
+        <span class="logo-tagline">Excelencia Educativa</span>
+      </div>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="#serv-escolares" class="nav-link">Servicios Escolares</a></li>
+          <li><a href="#serv-docentes" class="nav-link">Servicios Docentes</a></li>
+          <li><a href="#vinculacion" class="nav-link">Vinculación</a></li>
+          <li><a href="#contraloria" class="nav-link">Contraloría</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Modernized hero section with better overlay and content -->
+    <section class="hero" id="inicio">
+      <div class="video-background">
+        <iframe src="https://www.youtube.com/embed/8DkKHWQuVDo?autoplay=1&mute=1&loop=1&playlist=8DkKHWQuVDo&controls=0&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <div class="overlay"></div>
+      </div>
+      <div class="hero-content">
+        <h2 class="hero-title">Forma parte de nuestra comunidad</h2>
+        <p class="hero-subtitle">Educación técnica de calidad para tu futuro profesional</p>
+      </div>
+    </section>
+
+    <!-- Modernized why choose us section -->
+    <section class="why-choose-us">
+      <div class="content-container why-wrapper">
+        <div class="why-text">
+          <h2 class="section-title-modern">¿Por qué elegirnos?</h2>
+          <p class="section-description">Formar personas capaces, creativas y dispuestas a generar acciones y conocimientos. Es el propósito general que seguimos diariamente para la comunidad en su conjunto, y con ello ratificamos el compromiso establecido con los valores, la libertad y la inclusión.</p>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number">15+</div>
+              <div class="stat-label">Años de experiencia</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">5</div>
+              <div class="stat-label">Carreras técnicas</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">95%</div>
+              <div class="stat-label">Tasa de titulación</div>
+            </div>
+          </div>
+        </div>
+        <div class="why-image">
+          <img src="https://phantom-elmundo.unidadeditorial.es/39d97db29f7f52cca4321ca7d0e63dba/resize/657/f/jpg/assets/multimedia/imagenes/2020/02/29/15829739453208.jpg" alt="Estudiantes trabajando en equipo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Modernized bienvenida section -->
+    <section class="bienvenida">
+      <div class="content-container">
+        <h2 class="section-title-modern">¿Por qué ingresar a CBI‑PAG?</h2>
+        <p class="section-description">Somos una institución que ofrece carreras técnicas en alta demanda. Todas cuentan con validez oficial y puedes titularte por promedio en los módulos de especialidad.</p>
+        <a href="#" class="btn-primary-large">Nuevo Ingreso 2025</a>
+      </div>
+    </section>
+
+    <!-- Modernized services section with SVG icons instead of emojis -->
+    <section class="services">
+      <div class="content-container">
+        <h2 class="section-title-modern centered">Nuestros Servicios</h2>
+        <div class="cards-grid-modern">
+          <article class="info-card-modern">
+            <div class="card-icon-svg">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Portafolio</h3>
+            <p>Profesión muy rentable con amplias oportunidades de desarrollo profesional</p>
+            <button class="btn-secondary-modern">Más Info...</button>
+          </article>
+          <article class="info-card-modern">
+            <div class="card-icon-svg">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h3>Misión y Visión</h3>
+            <p>Formación técnica con valor institucional y compromiso social</p>
+            <button class="btn-secondary-modern">Más Info...</button>
+          </article>
+          <article class="info-card-modern">
+            <div class="card-icon-svg">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <h3>Historia</h3>
+            <p>Trayectoria institucional de excelencia y calidad educativa</p>
+            <button class="btn-secondary-modern">Más Info...</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enhanced oferta educativa section with clickable cards -->
+    <section class="oferta-educativa">
+      <div class="content-container">
+        <h2 class="section-title-modern centered">Nuestra Oferta Educativa</h2>
+        <p class="section-description centered">Carreras técnicas con alta demanda laboral y validez oficial</p>
+        <div class="oferta-grid-modern">
+          <div class="carrera-card-modern" data-carrera="electronica">
+            <div class="carrera-image">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8N-942sY2xhOFYMle0IbLhUcjyBraDoqQig&s" alt="Electrónica" />
+              <div class="carrera-overlay">Ver más</div>
+            </div>
+            <h4>Electrónica</h4>
+            <p class="carrera-description">Diseño y mantenimiento de sistemas electrónicos</p>
+          </div>
+          <div class="carrera-card-modern" data-carrera="construccion">
+            <div class="carrera-image">
+              <img src="https://www.walmartmexico.com/content/dam/walmart-mexico/images/article/proveedores-de-construccion/istock-6675793-large.jpg" alt="Construcción" />
+              <div class="carrera-overlay">Ver más</div>
+            </div>
+            <h4>Construcción</h4>
+            <p class="carrera-description">Edificación y obra civil profesional</p>
+          </div>
+          <div class="carrera-card-modern" data-carrera="programacion">
+            <div class="carrera-image">
+              <img src="https://www.galileo.edu/fisicc/files/2024/09/Programador-2.jpg" alt="Programación" />
+              <div class="carrera-overlay">Ver más</div>
+            </div>
+            <h4>Programación</h4>
+            <p class="carrera-description">Desarrollo de software y aplicaciones</p>
+          </div>
+          <div class="carrera-card-modern" data-carrera="recursos-humanos">
+            <div class="carrera-image">
+              <img src="https://www.grupocastilla.es/wp-content/uploads/productividad-laboral1.jpg" alt="Recursos Humanos" />
+              <div class="carrera-overlay">Ver más</div>
+            </div>
+            <h4>Recursos Humanos</h4>
+            <p class="carrera-description">Gestión del talento y capital humano</p>
+          </div>
+          <div class="carrera-card-modern" data-carrera="ciberseguridad">
+            <div class="carrera-image">
+              <img src="https://universidadeuropea.com/resources/media/images/analista-ciberseguridad-800x450.width-640.jpg" alt="Ciberseguridad" />
+              <div class="carrera-overlay">Ver más</div>
+            </div>
+            <h4>Ciberseguridad</h4>
+            <p class="carrera-description">Protección de sistemas y datos digitales</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New detailed sections for each educational offering -->
+    <section id="seccion-electronica" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-electronica">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Técnico en Electrónica</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Descripción de la Carrera
+              <span class="card-badge-modern">Disponible</span>
+            </h2>
+            <p class="section-description">
+              La carrera de Técnico en Electrónica te prepara para diseñar, instalar, mantener y reparar sistemas electrónicos. Aprenderás sobre circuitos, microcontroladores, sistemas digitales y analógicos, así como el uso de herramientas especializadas.
+            </p>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Plan de Estudios
+              <span class="card-badge-modern badge-info">6 Semestres</span>
+            </h2>
+            <ul class="list-modern">
+              <li>Circuitos Eléctricos y Electrónicos</li>
+              <li>Sistemas Digitales</li>
+              <li>Microcontroladores</li>
+              <li>Electrónica de Potencia</li>
+              <li>Instrumentación y Control</li>
+              <li>Telecomunicaciones</li>
+            </ul>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Campo Laboral
+              <span class="card-badge-modern badge-success">Alta Demanda</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li>Empresas de manufactura</li>
+              <li>Industria automotriz</li>
+              <li>Telecomunicaciones</li>
+              <li>Mantenimiento industrial</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-construccion" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-construccion">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Técnico en Construcción</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Descripción de la Carrera
+              <span class="card-badge-modern">Disponible</span>
+            </h2>
+            <p class="section-description">
+              Forma profesionales capaces de planificar, supervisar y ejecutar proyectos de construcción. Aprenderás sobre estructuras, materiales, presupuestos, lectura de planos y normativas de construcción.
+            </p>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Plan de Estudios
+              <span class="card-badge-modern badge-info">6 Semestres</span>
+            </h2>
+            <ul class="list-modern">
+              <li>Dibujo Técnico y Lectura de Planos</li>
+              <li>Materiales de Construcción</li>
+              <li>Estructuras y Cimentaciones</li>
+              <li>Topografía</li>
+              <li>Presupuestos y Costos</li>
+              <li>Supervisión de Obra</li>
+            </ul>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Campo Laboral
+              <span class="card-badge-modern badge-success">Alta Demanda</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li>Constructoras</li>
+              <li>Supervisión de obra</li>
+              <li>Empresas inmobiliarias</li>
+              <li>Gobierno municipal</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-programacion" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-programacion">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Técnico en Programación</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Descripción de la Carrera
+              <span class="card-badge-modern">Disponible</span>
+            </h2>
+            <p class="section-description">
+              Desarrolla habilidades para crear software, aplicaciones web y móviles. Aprenderás lenguajes de programación modernos, bases de datos, desarrollo web y metodologías ágiles de desarrollo.
+            </p>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Plan de Estudios
+              <span class="card-badge-modern badge-info">6 Semestres</span>
+            </h2>
+            <ul class="list-modern">
+              <li>Fundamentos de Programación</li>
+              <li>Programación Orientada a Objetos</li>
+              <li>Desarrollo Web (HTML, CSS, JavaScript)</li>
+              <li>Bases de Datos</li>
+              <li>Desarrollo de Aplicaciones Móviles</li>
+              <li>Metodologías Ágiles</li>
+            </ul>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Campo Laboral
+              <span class="card-badge-modern badge-success">Alta Demanda</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li>Empresas de software</li>
+              <li>Desarrollo web freelance</li>
+              <li>Startups tecnológicas</li>
+              <li>Departamentos de TI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-recursos-humanos" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-recursos-humanos">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Técnico en Recursos Humanos</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Descripción de la Carrera
+              <span class="card-badge-modern">Disponible</span>
+            </h2>
+            <p class="section-description">
+              Prepárate para gestionar el talento humano en las organizaciones. Aprenderás sobre reclutamiento, capacitación, nóminas, relaciones laborales y desarrollo organizacional.
+            </p>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Plan de Estudios
+              <span class="card-badge-modern badge-info">6 Semestres</span>
+            </h2>
+            <ul class="list-modern">
+              <li>Administración de Personal</li>
+              <li>Reclutamiento y Selección</li>
+              <li>Capacitación y Desarrollo</li>
+              <li>Nóminas y Prestaciones</li>
+              <li>Relaciones Laborales</li>
+              <li>Desarrollo Organizacional</li>
+            </ul>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Campo Laboral
+              <span class="card-badge-modern badge-success">Alta Demanda</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li>Departamentos de RH</li>
+              <li>Empresas de reclutamiento</li>
+              <li>Consultoría organizacional</li>
+              <li>Administración pública</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-ciberseguridad" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-ciberseguridad">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Técnico en Ciberseguridad</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Descripción de la Carrera
+              <span class="card-badge-modern">Disponible</span>
+            </h2>
+            <p class="section-description">
+              Especialízate en proteger sistemas informáticos y datos digitales. Aprenderás sobre seguridad de redes, criptografía, análisis de vulnerabilidades y respuesta a incidentes de seguridad.
+            </p>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Plan de Estudios
+              <span class="card-badge-modern badge-info">6 Semestres</span>
+            </h2>
+            <ul class="list-modern">
+              <li>Fundamentos de Seguridad Informática</li>
+              <li>Seguridad de Redes</li>
+              <li>Criptografía</li>
+              <li>Ethical Hacking</li>
+              <li>Análisis de Vulnerabilidades</li>
+              <li>Respuesta a Incidentes</li>
+            </ul>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Campo Laboral
+              <span class="card-badge-modern badge-success">Alta Demanda</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li>Empresas de tecnología</li>
+              <li>Instituciones financieras</li>
+              <li>Consultoría en seguridad</li>
+              <li>Gobierno y defensa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-serv-escolares" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-serv-escolares">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Servicios Escolares</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Trámites y Solicitudes
+              <span class="card-badge-modern">Activo</span>
+            </h2>
+            
+            <div class="service-item-modern">
+              <div class="service-header-modern">Constancias</div>
+              <p class="service-description-modern">
+                <strong>CBTis:</strong> Las constancias se entregan en el plantel los <strong>martes y jueves</strong> (previamente solicitadas) en horario <strong>10:00 - 14:00 hrs</strong>.
+              </p>
+              <p class="service-description-modern">
+                (Para visa/pasaporte: foto tamaño infantil en papel mate el día de entrega)
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Constancia de Estudios">Solicitar documento</button>
+                <span class="price-modern">70</span>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Historial Académico</div>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Historial Académico">Solicitar documento</button>
+                <span class="price-modern">70</span>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Duplicado de Certificados o Parciales</div>
+              <p class="service-description-modern">Acudir lunes o jueves 11:00 - 12:00 hrs con:</p>
+              <ul class="list-modern">
+                <li>Acta de Nacimiento</li>
+                <li>CURP</li>
+                <li>Certificado de Secundaria</li>
+                <li>Pago de Derechos (trámite en Contraloría)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Horario de Atención
+              <span class="card-badge-modern badge-info">Info</span>
+            </h2>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Lunes a Viernes:</div>
+              <div class="info-value-modern">8:00 - 16:00 hrs</div>
+            </div>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Teléfonos para contacto</div>
+              <div class="contact-links-modern">
+                <a href="tel:8675397919" class="contact-link-modern">867 141 2222</a>
+                <a href="tel:8677103103" class="contact-link-modern"> 867 229 3101</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Otros Servicios
+              <span class="card-badge-modern badge-success">Disponible</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li data-doc="Carta de Buena Conducta">Carta de Buena Conducta</li>
+              <li data-doc="Boleta de Calificaciones">Expedición de Boletas de Calificaciones</li>
+              <li data-doc="Historial Académico">Expedición de Historial Académico</li>
+              <li data-doc="Portabilidad de Alumnos">Portabilidad de Alumnos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-serv-docentes" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-serv-docentes">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Servicios Docentes</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Recursos para Docentes
+              <span class="card-badge-modern">Activo</span>
+            </h2>
+            
+            <div class="service-item-modern">
+              <div class="service-header-modern">Plataforma Educativa</div>
+              <p class="service-description-modern">
+                Acceso a la plataforma institucional para gestión de calificaciones, asistencias y material didáctico.
+              </p>
+              <p class="service-description-modern">
+                <strong>Horario de soporte técnico:</strong> Lunes a Viernes de 8:00 a 16:00 hrs
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Acceso a Plataforma">Solicitar acceso</button>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Material Didáctico</div>
+              <p class="service-description-modern">
+                Biblioteca digital con recursos educativos, presentaciones, ejercicios y material de apoyo para todas las asignaturas.
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Material Didáctico">Acceder a recursos</button>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Capacitación Docente</div>
+              <p class="service-description-modern">Programas de actualización y desarrollo profesional:</p>
+              <ul class="list-modern">
+                <li>Cursos de actualización pedagógica</li>
+                <li>Talleres de tecnología educativa</li>
+                <li>Certificaciones profesionales</li>
+                <li>Seminarios y conferencias</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Horarios y Contacto
+              <span class="card-badge-modern badge-info">Info</span>
+            </h2>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Atención a Docentes:</div>
+              <div class="info-value-modern">Lunes a Viernes<br>7:00 - 17:00 hrs</div>
+            </div>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Coordinación Académica</div>
+              <div class="contact-links-modern">
+                <a href="tel:8675397920" class="contact-link-modern">867 539 7920</a>
+                <a href="mailto:academica@cbipag.edu.mx" class="contact-link-modern">📧 Email</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Trámites Administrativos
+              <span class="card-badge-modern badge-success">Disponible</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li data-doc="Constancia Laboral">Constancia Laboral</li>
+              <li data-doc="Formato de Evaluación">Formatos de Evaluación</li>
+              <li data-doc="Solicitud de Permiso">Solicitud de Permisos</li>
+              <li data-doc="Reporte de Incidencias">Reporte de Incidencias</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-vinculacion" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-vinculacion">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+        <h1 class="page-title">Vinculación</h1>
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Programas de Vinculación
+              <span class="card-badge-modern">Activo</span>
+            </h2>
+            
+            <div class="service-item-modern">
+              <div class="service-header-modern">Prácticas Profesionales</div>
+              <p class="service-description-modern">
+                Programa de prácticas profesionales en empresas líderes del sector. Los estudiantes aplican sus conocimientos en entornos reales de trabajo, desarrollando competencias profesionales y estableciendo contactos en la industria.
+              </p>
+              <p class="service-description-modern">
+                <strong>Duración:</strong> 480 horas (equivalente a un semestre)<br>
+                <strong>Requisitos:</strong> Haber cursado el 70% de los créditos de la carrera
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Solicitud de Prácticas">Solicitar información</button>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Convenios con Empresas</div>
+              <p class="service-description-modern">
+                Contamos con convenios de colaboración con más de 50 empresas de la región en diversos sectores industriales y de servicios.
+              </p>
+              <ul class="list-modern">
+                <li>Sector automotriz y manufactura</li>
+                <li>Empresas de tecnología y software</li>
+                <li>Construcción e infraestructura</li>
+                <li>Servicios administrativos y recursos humanos</li>
+              </ul>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Bolsa de Trabajo</div>
+              <p class="service-description-modern">
+                Servicio de intermediación laboral que conecta a nuestros egresados con oportunidades de empleo en empresas de la región.
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Bolsa de Trabajo">Acceder a ofertas</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Contacto Vinculación
+              <span class="card-badge-modern badge-info">Info</span>
+            </h2>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Horario de Atención:</div>
+              <div class="info-value-modern">Lunes a Viernes<br>8:00 - 15:00 hrs</div>
+            </div>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Departamento de Vinculación</div>
+              <div class="contact-links-modern">
+                <a href="tel:8675397921" class="contact-link-modern">867 539 7921</a>
+                <a href="mailto:vinculacion@cbipag.edu.mx" class="contact-link-modern">📧 Email</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Servicios Adicionales
+              <span class="card-badge-modern badge-success">Disponible</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li data-doc="Visitas Empresariales">Visitas a Empresas</li>
+              <li data-doc="Conferencias">Conferencias y Talleres</li>
+              <li data-doc="Ferias de Empleo">Ferias de Empleo</li>
+              <li data-doc="Seguimiento Egresados">Seguimiento a Egresados</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-contraloria" class="seccion-oculta seccion-moderna">
+      <div class="modern-container">
+        <a href="#" class="back-link" id="regresar-contraloria">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Regresar
+        </a>
+
+        <h1 class="page-title">Contraloría</h1>
+
+        <div class="cards-container-modern">
+          <div class="card-modern card-full-width">
+            <h2 class="card-title-modern">
+              Transparencia y Rendición de Cuentas
+              <span class="card-badge-modern">Activo</span>
+            </h2>
+            
+            <div class="service-item-modern">
+              <div class="service-header-modern">Portal de Transparencia</div>
+              <p class="service-description-modern">
+                Acceso a información pública institucional de acuerdo con la Ley General de Transparencia y Acceso a la Información Pública. Consulta presupuestos, gastos, programas y resultados institucionales.
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Portal Transparencia">Acceder al portal</button>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Buzón de Quejas y Sugerencias</div>
+              <p class="service-description-modern">
+                Canal de comunicación para presentar quejas, denuncias o sugerencias sobre el funcionamiento de la institución. Todas las solicitudes son atendidas con confidencialidad y seguimiento.
+              </p>
+              <p class="service-description-modern">
+                <strong>Tipos de solicitudes:</strong>
+              </p>
+              <ul class="list-modern">
+                <li>Quejas sobre servicios administrativos</li>
+                <li>Denuncias de irregularidades</li>
+                <li>Sugerencias de mejora</li>
+                <li>Reconocimientos al personal</li>
+              </ul>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Buzón Quejas">Enviar queja o sugerencia</button>
+              </div>
+            </div>
+
+            <div class="service-item-modern">
+              <div class="service-header-modern">Solicitudes de Información</div>
+              <p class="service-description-modern">
+                Presenta solicitudes de acceso a la información pública de acuerdo con la normatividad vigente. Tiempo de respuesta: 20 días hábiles.
+              </p>
+              <div class="service-actions-modern">
+                <button class="btn-primary-modern" data-doc="Solicitud Información">Solicitar información</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Contacto Contraloría
+              <span class="card-badge-modern badge-info">Info</span>
+            </h2>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Horario de Atención:</div>
+              <div class="info-value-modern">Lunes a Viernes<br>8:00 - 16:00 hrs</div>
+            </div>
+            <div class="info-section-modern">
+              <div class="info-label-modern">Órgano Interno de Control</div>
+              <div class="contact-links-modern">
+                <a href="tel:8675397922" class="contact-link-modern">867 539 7922</a>
+                <a href="mailto:contraloria@cbipag.edu.mx" class="contact-link-modern">📧 Email</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-modern">
+            <h2 class="card-title-modern">
+              Enlaces de Interés
+              <span class="card-badge-modern badge-success">Disponible</span>
+            </h2>
+            <ul class="services-list-modern">
+              <li data-doc="INAI">Instituto Nacional de Transparencia (INAI)</li>
+              <li data-doc="Plataforma Nacional">Plataforma Nacional de Transparencia</li>
+              <li data-doc="Normatividad">Normatividad y Reglamentos</li>
+              <li data-doc="Informes">Informes de Gestión</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern footer with CBTIS 234 information, contact details, links, and embedded Google Maps -->
+  <footer class="modern-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h3 class="footer-title">Dirección</h3>
+          <p class="footer-text">
+            Reforma 2007 Sur, Colonia Fundadores<br>
+            Código Postal: 88275<br>
+            Nuevo Laredo, Tamaulipas, México
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">Contacto</h3>
+          <p class="footer-text">
+            <strong>Tel:</strong> <a href="tel:711-90-50" class="footer-link">711-90-50</a><br>
+            <strong>Fax:</strong> 711-90-68
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">Enlaces</h3>
+          <ul class="footer-links">
+            <li><a href="#" class="footer-link">Portal de Obligaciones de Transparencia</a></li>
+            <li><a href="#" class="footer-link">INAI</a></li>
+            <li><a href="#" class="footer-link">Buzón de Sugerencias</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section footer-map">
+          <h3 class="footer-title">Ubicación</h3>
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3597.2!2d-99.5!3d27.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDMwJzAwLjAiTiA5OcKwMzAnMDAuMCJX!5e0!3m2!1ses!2smx!4v1234567890" 
+              width="100%" 
+              height="200" 
+              style="border:0; border-radius: 12px;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">© 2025 CBI‑PAG JÓVENES CONSTRUYENDO EL FUTURO</p>
+        <div class="footer-counter">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span>Visitantes: 53 / 26237</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para solicitud de documentos -->
+  <div id="modal-solicitud" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="cerrarModal()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <h3 class="modal-title">Solicitud de Documento</h3>
+      <p class="modal-description">Has solicitado: <strong id="documento-tipo"></strong></p>
+      <p class="modal-info">Nos pondremos en contacto contigo pronto para procesar tu solicitud.</p>
+      <button class="btn-modal-ok" onclick="cerrarModal()">Entendido</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
